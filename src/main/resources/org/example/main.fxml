@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.MainController"
+            stylesheets="@style.css">
+
+    <top>
+        <MenuBar styleClass="menu-bar">
+            <Menu text="Новий візерунок">
+                <MenuItem text="Новий" onAction="#onNew"/>
+            </Menu>
+            <Menu text="Зберегти">
+                <MenuItem text="Зберегти як PNG"       onAction="#onSavePng"/>
+                <MenuItem text="Зберегти схему (.emb)" onAction="#onSaveScheme"/>
+            </Menu>
+            <Menu text="Відкрити">
+                <MenuItem text="Відкрити схему (.emb)" onAction="#onOpenScheme"/>
+            </Menu>
+            <Menu text="Інструкція">
+                <MenuItem text="Про програму" onAction="#onAbout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <left>
+        <VBox styleClass="side-panel" spacing="14" minWidth="200" maxWidth="220">
+            <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
+
+            <Label text="Налаштування" styleClass="panel-title"/>
+
+            <Label text="Симетрія" styleClass="section-label"/>
+            <ComboBox fx:id="symmetryCombo" maxWidth="Infinity"/>
+
+            <Label text="Дублювання" styleClass="section-label"/>
+            <HBox spacing="6">
+                <Button text="Вертикальне"   onAction="#onDuplicateV"
+                        styleClass="action-btn" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Горизонтальне" onAction="#onDuplicateH"
+                        styleClass="action-btn" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+
+            <Label text="Колір олівця" styleClass="section-label"/>
+            <ColorPicker fx:id="colorPicker" maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <CheckBox fx:id="eraserCheck" text="Очистити клітинку"/>
+
+            <Button text="Очистити полотно" styleClass="clear-btn"
+                    onAction="#onClear" maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <Label text="Розмір клітинки" styleClass="section-label"/>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Spinner fx:id="cellSizeSpinner" min="10" max="40"
+                         initialValue="20" editable="true" prefWidth="80"/>
+                <Label text="px"/>
+            </HBox>
+
+            <Label text="Розмір сітки (рядки × стовп.)" styleClass="section-label"/>
+            <HBox spacing="4" alignment="CENTER_LEFT">
+                <Spinner fx:id="rowsSpinner" min="5" max="80"
+                         initialValue="30" editable="true" prefWidth="70"/>
+                <Label text="×"/>
+                <Spinner fx:id="colsSpinner" min="5" max="120"
+                         initialValue="40" editable="true" prefWidth="70"/>
+            </HBox>
+            <Button text="Застосувати" styleClass="action-btn"
+                    onAction="#onResize" maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <Button text="Намалювати ім'я" styleClass="action-btn"
+                    onAction="#onDrawName" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fx:id="scrollPane" pannable="true"
+                    fitToWidth="false" fitToHeight="false"
+                    styleClass="canvas-scroll">
+            <Canvas fx:id="canvas" width="800" height="600"/>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" spacing="20">
+            <padding><Insets top="4" right="12" bottom="4" left="12"/></padding>
+            <Label fx:id="statusLabel"
+                   text="Ласкаво просимо! Натисніть на клітинку щоб малювати."/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
